@@ -14,6 +14,7 @@ function main {
 		test_build_bundle_image_get_docker_image_name
 		test_build_bundle_image_get_docker_label_name
 		test_build_bundle_image_get_latest_tomcat_version
+		test_build_bundle_image_get_trial_license_product_version
 		test_build_bundle_image_set_parent_image
 	fi
 
@@ -88,6 +89,17 @@ function test_build_bundle_image_get_latest_tomcat_version {
 	_test_build_bundle_image_get_latest_tomcat_version "10.1.9999" "" "10.1.9999"
 }
 
+function test_build_bundle_image_get_trial_license_product_version {
+	_test_build_bundle_image_get_trial_license_product_version "2025.q1.30-lts" "7.4"
+	_test_build_bundle_image_get_trial_license_product_version "2025.q4.12" "7.4"
+	_test_build_bundle_image_get_trial_license_product_version "2026.q1.0-lts" "2026.q1"
+	_test_build_bundle_image_get_trial_license_product_version "2026.q4.3-cms" "2026.q4"
+	_test_build_bundle_image_get_trial_license_product_version "7.0.10-de-102" "7.0"
+	_test_build_bundle_image_get_trial_license_product_version "7.3.10-u36" "7.3"
+	_test_build_bundle_image_get_trial_license_product_version "7.4.13-u156-cms" "7.4"
+	_test_build_bundle_image_get_trial_license_product_version "7.4.13.nightly" "7.4"
+}
+
 function test_build_bundle_image_set_parent_image {
 	_test_build_bundle_image_set_parent_image "2024.q2.0" "jdk11" "jdk11"
 	_test_build_bundle_image_set_parent_image "2024.q3.0" "jdk21" "jdk21"
@@ -117,6 +129,10 @@ function _test_build_bundle_image_get_latest_tomcat_version {
 	echo "app.server.tomcat.version=${2}" > app.server.properties
 
 	assert_equals "$(get_latest_tomcat_version "${1}")" "${3}"
+}
+
+function _test_build_bundle_image_get_trial_license_product_version {
+	assert_equals "$(get_trial_license_product_version "${1}")" "${2}"
 }
 
 function _test_build_bundle_image_set_parent_image {
