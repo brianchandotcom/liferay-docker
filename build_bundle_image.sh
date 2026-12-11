@@ -171,7 +171,7 @@ function check_usage {
 function download_trial_license {
 	rm --force --recursive "${TEMP_DIR}/liferay/data/license"
 
-	if ! ./download_trial_license.sh "${TEMP_DIR}/liferay" "$(date "${CURRENT_DATE}" "+%s000")" "$(get_product_name "${LIFERAY_DOCKER_RELEASE_VERSION}")"
+	if ! ./download_trial_license.sh "${TEMP_DIR}/liferay" "$(date "${CURRENT_DATE}" "+%s000")" "$(get_product_name "${LIFERAY_DOCKER_RELEASE_VERSION}")" "$(get_trial_license_product_version "${LIFERAY_DOCKER_RELEASE_VERSION}")"
 	then
 		exit 4
 	fi
