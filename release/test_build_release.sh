@@ -48,11 +48,12 @@ function main {
 
 		_clean_up_release_data
 
-		LIFERAY_RELEASE_GIT_REF="fix-pack-fix-263630758"
+		LIFERAY_RELEASE_GIT_REF="fix-pack-fix-305324492"
 		_PRODUCT_VERSION="7.3.10-u36"
 
 		test_build_hotfix_main || exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 
+		test_build_hotfix_has_modules_with_changed_import_package
 		test_build_hotfix_has_packaged_hotfix
 	fi
 }
@@ -93,6 +94,12 @@ function tear_down {
 	unset _RELEASE_PACKAGE
 	unset _RELEASE_ROOT_DIR
 	unset _RELEASE_TOOL_DIR
+}
+
+function test_build_hotfix_has_modules_with_changed_import_package {
+	_test_build_hotfix_has_modules_with_changed_import_package "com.liferay.portal.model.relationship.document.library.impl.jar"
+	_test_build_hotfix_has_modules_with_changed_import_package "com.liferay.portal.model.relationship.dynamic.data.mapping.impl.jar"
+	_test_build_hotfix_has_modules_with_changed_import_package "com.liferay.portal.relationship.impl.jar"
 }
 
 function test_build_hotfix_has_packaged_hotfix {
@@ -267,6 +274,12 @@ function _clean_up_release_data {
 	rm --force --recursive "${_RELEASE_ROOT_DIR}/release-data"
 
 	rm --force "${_RELEASE_ROOT_DIR}/build_release_slack_message.txt"
+}
+
+function _test_build_hotfix_has_modules_with_changed_import_package {
+	assert_equals \
+		"$(unzip -l "${_RELEASE_ROOT_DIR}/release-data/build/liferay-dxp-7.3.10-u36-hotfix-${LIFERAY_RELEASE_HOTFIX_ID}.zip" | grep --only-matching "binaries/OSGI_BASE_PATH/portal/${1}$")" \
+		"binaries/OSGI_BASE_PATH/portal/${1}"
 }
 
 function _test_build_release_not_handle_automated_build {
