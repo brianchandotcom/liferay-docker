@@ -23,6 +23,12 @@ function main {
 			_PRODUCT_VERSION="2026.q3.6"
 
 			test_build_hotfix_main || exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
+		elif [ "${1}" == "test_build_hotfix_has_modules_with_changed_import_package" ]
+		then
+			LIFERAY_RELEASE_GIT_REF="fix-pack-fix-305324492"
+			_PRODUCT_VERSION="7.3.10-u36"
+
+			test_build_hotfix_main || exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 		fi
 
 		"${1}"
