@@ -250,7 +250,8 @@ function has_optional_packages {
 	set_actual_product_version "${1}"
 
 	if is_early_product_version_than "2025.q2.9" ||
-	   is_early_product_version_than "7.4.13-u138"
+	   is_early_product_version_than "7.4.13-u138" ||
+	   [[ "$(get_product_group_version "${1}")" == 7.[0-3] ]]
 	then
 		return 0
 	fi
