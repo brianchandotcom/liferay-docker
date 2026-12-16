@@ -250,6 +250,18 @@ function get_trial_license_product_version {
 	get_product_group_version "${1}"
 }
 
+function has_optional_packages {
+	set_actual_product_version "${1}"
+
+	if is_early_product_version_than "2025.q2.9" ||
+	   is_early_product_version_than "7.4.13-u138"
+	then
+		return 0
+	fi
+
+	return 1
+}
+
 function install_fix_pack {
 	if [ -n "${LIFERAY_DOCKER_FIX_PACK_URL}" ]
 	then
