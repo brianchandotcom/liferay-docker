@@ -16,6 +16,7 @@ function main {
 		test_build_bundle_image_get_latest_tomcat_version
 		test_build_bundle_image_get_service_pack_name
 		test_build_bundle_image_get_trial_license_product_version
+		test_build_bundle_image_has_optional_packages
 		test_build_bundle_image_set_parent_image
 	fi
 
@@ -115,6 +116,17 @@ function test_build_bundle_image_get_trial_license_product_version {
 	_test_build_bundle_image_get_trial_license_product_version "7.4.13.nightly" "7.4"
 }
 
+function test_build_bundle_image_has_optional_packages {
+	_test_build_bundle_image_has_optional_packages "2025.q1.11-lts" "0"
+	_test_build_bundle_image_has_optional_packages "2025.q2.8" "0"
+	_test_build_bundle_image_has_optional_packages "2025.q2.9" "1"
+	_test_build_bundle_image_has_optional_packages "7.0.10-sp17" "0"
+	_test_build_bundle_image_has_optional_packages "7.3.10-sp3,7.3.10-dxp-3" "0"
+	_test_build_bundle_image_has_optional_packages "7.4.13-u137" "0"
+	_test_build_bundle_image_has_optional_packages "7.4.13-u138" "1"
+	_test_build_bundle_image_has_optional_packages "7.4.13.nightly" "1"
+}
+
 function test_build_bundle_image_set_parent_image {
 	_test_build_bundle_image_set_parent_image "2024.q2.0" "jdk11" "jdk11"
 	_test_build_bundle_image_set_parent_image "2024.q3.0" "jdk21" "jdk21"
@@ -154,6 +166,12 @@ function _test_build_bundle_image_get_service_pack_name {
 
 function _test_build_bundle_image_get_trial_license_product_version {
 	assert_equals "$(get_trial_license_product_version "${1}")" "${2}"
+}
+
+function _test_build_bundle_image_has_optional_packages {
+	has_optional_packages "${1}"
+
+	assert_equals "${?}" "${2}"
 }
 
 function _test_build_bundle_image_set_parent_image {
