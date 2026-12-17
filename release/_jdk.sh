@@ -78,6 +78,11 @@ function set_jdk_version_and_parameters {
 
 	export JAVA_OPTS
 
+	if [ "${jdk_version}" == "openjdk-17.0.2" ]
+	then
+		export JDK_JAVA_OPTIONS="${JDK_JAVA_OPTIONS} -XX:-UseContainerSupport"
+	fi
+
 	export PATH="${JAVA_HOME}/bin:${PATH}"
 }
 
