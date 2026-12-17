@@ -33,6 +33,7 @@ function main {
 		test_release_common_get_today
 		test_release_common_get_tomcat_bundle_name
 		test_release_common_has_test_bom_support
+		test_release_common_is_7_3_or_early_release
 		test_release_common_is_7_3_release
 		test_release_common_is_7_3_u_release
 		test_release_common_is_7_4_release
@@ -272,6 +273,15 @@ function test_release_common_has_test_bom_support {
 	_test_release_common_has_test_bom_support "7.3.10-u36" "1"
 	_test_release_common_has_test_bom_support "7.4.13-u147" "0"
 	_test_release_common_has_test_bom_support "7.4.3.132-ga132" "1"
+}
+
+function test_release_common_is_7_3_or_early_release {
+	_test_release_common_is_7_3_or_early_release "2025.q1.11-lts" "1"
+	_test_release_common_is_7_3_or_early_release "6.2.10.21" "0"
+	_test_release_common_is_7_3_or_early_release "7.0.10-sp17" "0"
+	_test_release_common_is_7_3_or_early_release "7.3.10-sp3" "0"
+	_test_release_common_is_7_3_or_early_release "7.3.10-u36" "0"
+	_test_release_common_is_7_3_or_early_release "7.4.13-u138" "1"
 }
 
 function test_release_common_is_7_3_release {
@@ -581,6 +591,12 @@ function _test_release_common_get_tomcat_bundle_name {
 
 function _test_release_common_has_test_bom_support {
 	has_test_bom_support "${1}"
+
+	assert_equals "${?}" "${2}"
+}
+
+function _test_release_common_is_7_3_or_early_release {
+	is_7_3_or_early_release "${1}"
 
 	assert_equals "${?}" "${2}"
 }
