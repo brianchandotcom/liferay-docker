@@ -269,6 +269,16 @@ function has_test_bom_support {
 	return 1
 }
 
+function is_7_3_or_early_release {
+	if [[ "$(_get_product_version "${1}")" == 6.* ]] ||
+	   [[ "$(_get_product_version "${1}")" == 7.[0-3]* ]]
+	then
+		return 0
+	fi
+
+	return 1
+}
+
 function is_7_3_release {
 	if [[ "$(_get_product_version "${1}")" == 7.3* ]]
 	then
