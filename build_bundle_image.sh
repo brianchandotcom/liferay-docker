@@ -236,6 +236,24 @@ function get_latest_tomcat_version {
 	echo "${latest_tomcat_version}"
 }
 
+function get_service_pack_name {
+	if [[ "${1}" == *files.liferay.com/* ]] && [[ "${1}" != */snapshot-* ]]
+	then
+		local file_name_release_version=${1#*tomcat-}
+
+		file_name_release_version=$(echo "${file_name_release_version}" | sed --expression "s/\.[^.]*$//")
+		file_name_release_version=${file_name_release_version%-*}
+		file_name_release_version=${file_name_release_version%-slim}
+
+		local service_pack_name=${file_name_release_version##*-}
+
+		if [[ "${service_pack_name}" == sp* ]]
+		then
+			echo "${service_pack_name}"
+		fi
+	fi
+}
+
 function get_trial_license_product_version {
 	set_actual_product_version "${1}"
 
