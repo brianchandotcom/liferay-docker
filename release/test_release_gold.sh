@@ -36,6 +36,7 @@ function set_up {
 	export LIFERAY_RELEASE_TEST_MACHINE=$(uname --machine)
 	export _CURRENT_JAVA_HOME=${JAVA_HOME}
 	export _CURRENT_JAVA_OPTS=${JAVA_OPTS}
+	export _CURRENT_JDK_JAVA_OPTIONS=${JDK_JAVA_OPTIONS}
 	export _CURRENT_PATH=${PATH}
 	export _PROJECTS_DIR="${PWD}/../.."
 	export _PROMOTION_DIR="${PWD}/test-dependencies/expected"
@@ -69,6 +70,7 @@ function tear_down {
 	unset LIFERAY_RELEASE_TEST_MACHINE
 	unset _CURRENT_JAVA_HOME
 	unset _CURRENT_JAVA_OPTS
+	unset _CURRENT_JDK_JAVA_OPTIONS
 	unset _CURRENT_PATH
 	unset _PROJECTS_DIR
 	unset _PROMOTION_DIR
@@ -250,6 +252,7 @@ function _test_release_gold_test_boms {
 
 	JAVA_HOME=${_CURRENT_JAVA_HOME}
 	JAVA_OPTS=${_CURRENT_JAVA_OPTS}
+	JDK_JAVA_OPTIONS=${_CURRENT_JDK_JAVA_OPTIONS}
 	PATH=${_CURRENT_PATH}
 }
 
