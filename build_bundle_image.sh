@@ -26,22 +26,9 @@ function build_docker_image {
 		release_version=$(echo "${release_version}" | sed --expression "s/\.[^.]*$//")
 	fi
 
-	if [[ "${LIFERAY_DOCKER_RELEASE_FILE_URL}" == *files.liferay.com/* ]] && [[ "${LIFERAY_DOCKER_RELEASE_FILE_URL%}" != */snapshot-* ]]
-	then
-		local file_name_release_version=${LIFERAY_DOCKER_RELEASE_FILE_URL#*tomcat-}
+	local service_pack_name=$(get_service_pack_name "${LIFERAY_DOCKER_RELEASE_FILE_URL}")
 
-		file_name_release_version=$(echo "${file_name_release_version}" | sed --expression "s/\.[^.]*$//")
-		file_name_release_version=${file_name_release_version%-*}
-
-		if [[ "${file_name_release_version}" == *-slim ]]
-		then
-			file_name_release_version=${file_name_release_version%-slim}
-		fi
-
-		local service_pack_name=${file_name_release_version##*-}
-	fi
-
-	if [[ "${service_pack_name}" == sp* ]]
+	if [ -n "${service_pack_name}" ]
 	then
 		release_version="${release_version}-${service_pack_name}"
 	fi
