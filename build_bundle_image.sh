@@ -224,7 +224,9 @@ function get_latest_tomcat_version {
 }
 
 function get_service_pack_name {
-	if [[ "${1}" == *files.liferay.com/* ]] && [[ "${1}" != */snapshot-* ]]
+	if [[ ("${1}" == *files.liferay.com/*) ||
+		  ("${1}" == *releases-cdn.liferay.com/*) ]] &&
+	   [[ "${1}" != */snapshot-* ]]
 	then
 		local file_name_release_version=${1#*tomcat-}
 
