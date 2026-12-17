@@ -125,6 +125,8 @@ function test_build_bundle_image_set_parent_image {
 	_test_build_bundle_image_set_parent_image "7.4.13.nightly" "jdk21" "jdk21"
 	_test_build_bundle_image_set_parent_image "7.4.13-u124" "jdk11" "jdk11"
 	_test_build_bundle_image_set_parent_image "7.4.13-u125" "jdk21" "jdk21"
+
+	unset LIFERAY_DOCKER_RELEASE_VERSION
 }
 
 function _set_dockerfile {
