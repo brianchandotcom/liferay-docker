@@ -251,7 +251,7 @@ function has_optional_packages {
 
 	if is_early_product_version_than "2025.q2.9" ||
 	   is_early_product_version_than "7.4.13-u138" ||
-	   [[ "$(get_product_group_version "${1}")" == 7.[0-3] ]]
+	   is_7_3_or_early_release "${1}"
 	then
 		return 0
 	fi
@@ -564,7 +564,7 @@ function set_parent_image {
 			--expression "s/FROM liferay-jdk21/FROM liferay-jdk11/g" \
 			--in-place \
 			"${TEMP_DIR}/Dockerfile"
-	elif [[ "$(get_product_group_version "${LIFERAY_DOCKER_RELEASE_VERSION}" | tr --delete '.')" -le 73 ]]
+	elif is_7_3_or_early_release "${LIFERAY_DOCKER_RELEASE_VERSION}"
 	then
 		sed \
 			--expression "s/liferay\/jdk21:latest AS liferay-jdk21/liferay\/jdk11-jdk8:latest AS liferay-jdk11-jdk8/g" \
