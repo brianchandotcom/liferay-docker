@@ -93,6 +93,8 @@ function test_build_all_images_has_slim_build_criteria {
 	_test_build_all_images_has_slim_build_criteria "2024.q2.0" "${LIFERAY_COMMON_EXIT_CODE_SKIPPED}"
 	_test_build_all_images_has_slim_build_criteria "2025.q1.11-lts" "${LIFERAY_COMMON_EXIT_CODE_OK}"
 	_test_build_all_images_has_slim_build_criteria "2026.q4.0-cms" "${LIFERAY_COMMON_EXIT_CODE_OK}"
+	_test_build_all_images_has_slim_build_criteria "7.0.10-sp17" "${LIFERAY_COMMON_EXIT_CODE_SKIPPED}"
+	_test_build_all_images_has_slim_build_criteria "7.3.10-sp3" "${LIFERAY_COMMON_EXIT_CODE_SKIPPED}"
 	_test_build_all_images_has_slim_build_criteria "7.4.13-u124" "${LIFERAY_COMMON_EXIT_CODE_SKIPPED}"
 	_test_build_all_images_has_slim_build_criteria "7.4.13-u152-cms" "${LIFERAY_COMMON_EXIT_CODE_SKIPPED}"
 	_test_build_all_images_has_slim_build_criteria "7.4.13.nightly" "${LIFERAY_COMMON_EXIT_CODE_OK}"
