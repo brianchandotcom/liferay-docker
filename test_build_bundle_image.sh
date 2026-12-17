@@ -14,6 +14,7 @@ function main {
 		test_build_bundle_image_get_docker_image_name
 		test_build_bundle_image_get_docker_label_name
 		test_build_bundle_image_get_latest_tomcat_version
+		test_build_bundle_image_get_service_pack_name
 		test_build_bundle_image_get_trial_license_product_version
 		test_build_bundle_image_set_parent_image
 	fi
@@ -89,6 +90,20 @@ function test_build_bundle_image_get_latest_tomcat_version {
 	_test_build_bundle_image_get_latest_tomcat_version "10.1.9999" "" "10.1.9999"
 }
 
+function test_build_bundle_image_get_service_pack_name {
+	_test_build_bundle_image_get_service_pack_name "files.liferay.com/private/ee/portal/7.1.10.3/liferay-dxp-tomcat-7.1.10.3-sp3-slim-20191118185746787.7z" "sp3"
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/2025.q1.16-lts/liferay-dxp-tomcat-2025.q1.16-lts-1754291360.7z" ""
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/2025.q4.0/liferay-dxp-tomcat-2025.q4.0-1763738566.7z" ""
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.0.10-de-91/liferay-dxp-digital-enterprise-tomcat-7.0.10-de-91-slim-20200420163527702.7z" ""
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.0.10.17/liferay-dxp-digital-enterprise-tomcat-7.0.10.17-sp17-slim-20211014075354439.7z" "sp17"
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.1.10-dxp-18/liferay-dxp-tomcat-7.1.10-dxp-18-slim-20200708071442461.7z" ""
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.2.10.7/liferay-dxp-tomcat-7.2.10.7-sp7-slim-20220627032045494.7z" "sp7"
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.3.10-u36/liferay-dxp-tomcat-7.3.10-u36-1706652128.7z" ""
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.3.10-u4/liferay-dxp-tomcat-7.3.10.u4-20220510200601795.7z" ""
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.3.10.3/liferay-dxp-tomcat-7.3.10.3-sp3-20211220153201800.7z" "sp3"
+	_test_build_bundle_image_get_service_pack_name "releases-cdn.liferay.com/dxp/7.4.13-u130/liferay-dxp-tomcat-7.4.13-u130-1733144371.7z" ""
+}
+
 function test_build_bundle_image_get_trial_license_product_version {
 	_test_build_bundle_image_get_trial_license_product_version "2025.q1.30-lts" "7.4"
 	_test_build_bundle_image_get_trial_license_product_version "2025.q4.12" "7.4"
@@ -129,6 +144,10 @@ function _test_build_bundle_image_get_latest_tomcat_version {
 	echo "app.server.tomcat.version=${2}" > app.server.properties
 
 	assert_equals "$(get_latest_tomcat_version "${1}")" "${3}"
+}
+
+function _test_build_bundle_image_get_service_pack_name {
+	assert_equals "$(get_service_pack_name "${1}")" "${2}"
 }
 
 function _test_build_bundle_image_get_trial_license_product_version {
