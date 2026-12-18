@@ -228,17 +228,9 @@ function get_service_pack_name {
 		  ("${1}" == *releases-cdn.liferay.com/*) ]] &&
 	   [[ "${1}" != */snapshot-* ]]
 	then
-		local file_name_release_version=${1#*tomcat-}
-
-		file_name_release_version=$(echo "${file_name_release_version}" | sed --expression "s/\.[^.]*$//")
-		file_name_release_version=${file_name_release_version%-*}
-		file_name_release_version=$(echo "${file_name_release_version}" | sed --expression "s/-slim$//")
-
-		local service_pack_name=${file_name_release_version##*-}
-
-		if [[ "${service_pack_name}" == sp* ]]
+		if [[ "${1}" =~ -(sp[0-9]+)- ]]
 		then
-			echo "${service_pack_name}"
+			echo "${BASH_REMATCH[1]}"
 		fi
 	fi
 }
