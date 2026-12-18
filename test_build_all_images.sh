@@ -71,6 +71,7 @@ function tear_down {
 
 function test_build_all_images_are_regular_containers_healthy {
 	_test_build_all_images_is_container_healthy "${_LATEST_RELEASE}" "true"
+	_test_build_all_images_is_container_healthy "7.2.10-dxp-16" "false"
 	_test_build_all_images_is_container_healthy "7.3.10-u36" "false"
 }
 
