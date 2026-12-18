@@ -70,9 +70,9 @@ function tear_down {
 }
 
 function test_build_all_images_are_regular_containers_healthy {
-	_test_build_all_images_is_container_healthy "${_LATEST_RELEASE}" "true"
-	_test_build_all_images_is_container_healthy "7.2.10-dxp-16" "false"
-	_test_build_all_images_is_container_healthy "7.3.10-u36" "false"
+	_test_build_all_images_is_container_healthy "${_LATEST_RELEASE}"
+	_test_build_all_images_is_container_healthy "7.2.10-dxp-16"
+	_test_build_all_images_is_container_healthy "7.3.10-u36"
 }
 
 function test_build_all_images_get_latest_available_zulu_version {
@@ -102,7 +102,7 @@ function test_build_all_images_has_slim_build_criteria {
 }
 
 function test_build_all_images_is_cms_container_healthy {
-	LIFERAY_RELEASE_CMS_WEEKLY="true" _test_build_all_images_is_container_healthy "7.4.13-u156-cms" "false"
+	LIFERAY_RELEASE_CMS_WEEKLY="true" _test_build_all_images_is_container_healthy "7.4.13-u156-cms"
 }
 
 function test_build_all_images_latest_is_not_slim {
