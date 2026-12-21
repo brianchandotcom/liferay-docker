@@ -56,7 +56,7 @@ function check_usage {
 		exit 1
 	fi
 
-	check_utils curl docker java rsync unzip
+	check_utils curl docker java rsync ss unzip
 }
 
 function main {

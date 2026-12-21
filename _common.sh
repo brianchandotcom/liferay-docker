@@ -266,14 +266,15 @@ function make_temp_directory {
 }
 
 function pid_8080 {
-	local pid=$( \
-		lsof \
-			-Fp \
-			-i 4tcp:8080 \
-			-sTCP:LISTEN | \
-		head --lines=1)
-
-	echo "${pid##p}"
+	ss \
+		--listening \
+		--numeric \
+		--processes \
+		--tcp \
+		"sport = :8080" | \
+		grep --only-matching "pid=[0-9]*" | \
+		head --lines=1 | \
+		cut --delimiter="=" --fields=2
 }
 
 function prepare_structured_logging {
