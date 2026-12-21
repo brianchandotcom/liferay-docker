@@ -14,30 +14,21 @@ function main {
 		rm --force --recursive "${workspace_dir}/crowdin/logs"
 
 		_clean_up_repository "liferay-portal-ee"
+	elif [ "${current_job}" == "build-docker-image" ]
+	then
+		_clean_up_docker
+
+		find . \
+			-maxdepth 1 \
+			-name "temp-*" \
+			-type d \
+			-exec rm --force --recursive {} \; &> /dev/null
 	elif [ "${current_job}" == "build-hotfix" ] ||
 		 [ "${current_job}" == "build-release" ] ||
 		 [ "${current_job}" == "build-release-nightly" ] ||
 		 [ "${current_job}" == "release-gold" ]
 	then
-		local buildkit_container_name=$( \
-			docker ps --filter "name=buildkit" --format "{{.Names}}")
-
-		if [ -n "${buildkit_container_name}" ]
-		then
-			docker stop "${buildkit_container_name}" &> /dev/null
-
-			docker rm --force "${buildkit_container_name}" &> /dev/null
-		fi
-
-		local buildkit_volume_name=$( \
-			docker volume ls --filter "name=buildkit" --format "{{.Name}}")
-
-		if [ -n "${buildkit_volume_name}" ]
-		then
-			docker volume rm --force "${buildkit_volume_name}" &> /dev/null
-		fi
-
-		docker system prune --all --force &> /dev/null
+		_clean_up_docker
 
 		find . /opt/dev/projects/github/liferay-docker \
 			-maxdepth 1 \
@@ -95,6 +86,28 @@ function main {
 			-mindepth 1 \
 			-exec rm --force --recursive {} \; &> /dev/null
 	fi
+}
+
+function _clean_up_docker {
+	local buildkit_container_name=$( \
+		docker ps --filter "name=buildkit" --format "{{.Names}}")
+
+	if [ -n "${buildkit_container_name}" ]
+	then
+		docker stop "${buildkit_container_name}" &> /dev/null
+
+		docker rm --force "${buildkit_container_name}" &> /dev/null
+	fi
+
+	local buildkit_volume_name=$( \
+		docker volume ls --filter "name=buildkit" --format "{{.Name}}")
+
+	if [ -n "${buildkit_volume_name}" ]
+	then
+		docker volume rm --force "${buildkit_volume_name}" &> /dev/null
+	fi
+
+	docker system prune --all --force &> /dev/null
 }
 
 function _clean_up_repository {
