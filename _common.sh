@@ -281,9 +281,9 @@ function pid_8080 {
 		--processes \
 		--tcp \
 		"sport = :8080" | \
-		grep --only-matching "pid=[0-9]*" | \
-		head --lines=1 | \
-		cut --delimiter="=" --fields=2
+	grep --only-matching "pid=[0-9]*" | \
+	head --lines=1 | \
+	cut --delimiter="=" --fields=2
 }
 
 function prepare_structured_logging {
