@@ -226,7 +226,7 @@ function test_docker_image_fix_pack_installed {
 
 		local installed_fix_pack=$( \
 			echo "${output}" | \
-			awk -F ": " '{print $NF}' | \
+			sed --expression "s/.*: //" | \
 			tr --delete '[:space:]')
 
 		if [ "${correct_fix_pack}" == "${installed_fix_pack}" ]
