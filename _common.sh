@@ -15,12 +15,7 @@ function check_docker_buildx {
 		exit 1
 	fi
 
-	if [[ "$( \
-		docker buildx ls | \
-		grep \
-			--count \
-			--word-regexp \
-			"liferay-buildkit")" -eq 0 ]]
+	if [[ "$(docker buildx ls | grep --count --word-regexp "liferay-buildkit")" -eq 0 ]]
 	then
 		docker buildx create --name "liferay-buildkit"
 	fi
