@@ -202,11 +202,7 @@ function get_latest_tomcat_version {
 	then
 		local master_tomcat_version=$(lc_get_property "app.server.properties" "app.server.tomcat.version")
 
-		if [ "$( \
-			echo "${master_tomcat_version}" | \
-			cut \
-				--delimiter='.' \
-				--fields=1)" == "${tomcat_major_version}" ]
+		if [ "$(echo "${master_tomcat_version}" | cut --delimiter='.' --fields=1)" == "${tomcat_major_version}" ]
 		then
 			latest_tomcat_version=$( \
 				echo -e "${latest_tomcat_version}\n${master_tomcat_version}" | \

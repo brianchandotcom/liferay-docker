@@ -28,12 +28,7 @@ function check_translations_sync {
 		return "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
 
-	if [ -n "$( \
-		git log \
-			--format="%H" \
-			--grep="${commit_message}" \
-			--max-count=1 \
-			"${branch}..brianchandotcom/${branch}")" ]
+	if [ -n "$(git log --format="%H" --grep="${commit_message}" --max-count=1 "${branch}..brianchandotcom/${branch}")" ]
 	then
 		return "${LIFERAY_COMMON_EXIT_CODE_SKIPPED}"
 	fi
