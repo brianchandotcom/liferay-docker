@@ -77,13 +77,17 @@ function date {
 }
 
 function delete_local_images {
-	if [[ "${LIFERAY_DOCKER_DEVELOPER_MODE}" == "true" ]] && [ -n "${1}" ]
+	if [ "${LIFERAY_DOCKER_DEVELOPER_MODE}" == "true" ] && [ -n "${1}" ]
 	then
 		echo "Deleting local ${1} images."
 
 		local image_id
 
-		for image_id in $(docker image ls | grep "${1}" | awk '{print $3}' | uniq)
+		for image_id in $( \
+			docker image ls | \
+			grep "${1}" | \
+			awk '{print $3}' | \
+			uniq)
 		do
 			docker image rm --force "${image_id}"
 		done
@@ -266,14 +270,15 @@ function make_temp_directory {
 }
 
 function pid_8080 {
-	local pid=$( \
-		lsof \
-			-Fp \
-			-i 4tcp:8080 \
-			-sTCP:LISTEN | \
-		head --lines=1)
-
-	echo "${pid##p}"
+	ss \
+		--listening \
+		--numeric \
+		--processes \
+		--tcp \
+		"sport = :8080" | \
+	grep --only-matching "pid=[0-9]*" | \
+	head --lines=1 | \
+	cut --delimiter="=" --fields=2
 }
 
 function prepare_structured_logging {
@@ -346,7 +351,7 @@ function prepare_tomcat {
 }
 
 function remove_temp_dockerfile_target_platform {
-	sed --expression 's/--platform=${TARGETPLATFORM} //g; s/${TARGETARCH}'/$(get_current_arch)/ "${TEMP_DIR}/Dockerfile" > "${TEMP_DIR}/Dockerfile.temp"
+	sed --expression "s/--platform=\${TARGETPLATFORM} //g; s/\${TARGETARCH}/$(get_current_arch)/" "${TEMP_DIR}/Dockerfile" > "${TEMP_DIR}/Dockerfile.temp"
 
 	mv "${TEMP_DIR}/Dockerfile.temp" "${TEMP_DIR}/Dockerfile"
 }
@@ -420,7 +425,7 @@ function stat {
 }
 
 function test_docker_image {
-	export LIFERAY_DOCKER_IMAGE_ID="${DOCKER_IMAGE_TAGS[0]}"
+	export LIFERAY_DOCKER_IMAGE_ID=${DOCKER_IMAGE_TAGS[0]}
 
 	if [[ ! " ${@} " =~ " --no-test-image " ]]
 	then
@@ -443,7 +448,7 @@ function warm_up_tomcat {
 
 	if [ -e "${TEMP_DIR}/liferay/data/hsql/lportal.script" ]
 	then
-		if [[ "$(stat --printf="%s" "${TEMP_DIR}/liferay/data/hsql/lportal.script")" -lt 1024000 ]]
+		if [[ "$(stat "${TEMP_DIR}/liferay/data/hsql/lportal.script")" -lt 1024000 ]]
 		then
 			start_tomcat
 		else
@@ -451,7 +456,7 @@ function warm_up_tomcat {
 		fi
 	elif [ -e "${TEMP_DIR}/liferay/data/hypersonic/lportal.script" ]
 	then
-		if [[ "$(stat --printf="%s" "${TEMP_DIR}/liferay/data/hypersonic/lportal.script")" -lt 1024000 ]]
+		if [[ "$(stat "${TEMP_DIR}/liferay/data/hypersonic/lportal.script")" -lt 1024000 ]]
 		then
 			start_tomcat
 		else

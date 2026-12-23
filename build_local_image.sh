@@ -20,10 +20,10 @@ function build_docker_image {
 		check_docker_buildx
 
 		docker buildx build \
-			--build-arg LABEL_BUILD_DATE=$(date "${CURRENT_DATE}" "+%Y-%m-%dT%H:%M:%SZ") \
+			--build-arg LABEL_BUILD_DATE="$(date "${CURRENT_DATE}" "+%Y-%m-%dT%H:%M:%SZ")" \
 			--build-arg LABEL_NAME="${docker_image_name}-${release_version}" \
-			--build-arg LABEL_VCS_REF=$(git rev-parse HEAD) \
-			--build-arg LABEL_VCS_URL=$(git config --get remote.origin.url) \
+			--build-arg LABEL_VCS_REF="$(git rev-parse HEAD)" \
+			--build-arg LABEL_VCS_URL="$(git config --get remote.origin.url)" \
 			--build-arg LABEL_VERSION="${release_version}" \
 			--builder "liferay-buildkit" \
 			--platform "${LIFERAY_DOCKER_IMAGE_PLATFORMS}" \
@@ -37,10 +37,10 @@ function build_docker_image {
 	remove_temp_dockerfile_target_platform
 
 	docker build \
-		--build-arg LABEL_BUILD_DATE=$(date "${CURRENT_DATE}" "+%Y-%m-%dT%H:%M:%SZ") \
+		--build-arg LABEL_BUILD_DATE="$(date "${CURRENT_DATE}" "+%Y-%m-%dT%H:%M:%SZ")" \
 		--build-arg LABEL_NAME="${docker_image_name}-${release_version}" \
-		--build-arg LABEL_VCS_REF=$(git rev-parse HEAD) \
-		--build-arg LABEL_VCS_URL=$(git config --get remote.origin.url) \
+		--build-arg LABEL_VCS_REF="$(git rev-parse HEAD)" \
+		--build-arg LABEL_VCS_URL="$(git config --get remote.origin.url)" \
 		--build-arg LABEL_VERSION="${release_version}" \
 		$(get_docker_image_tags_args "${DOCKER_IMAGE_TAGS[@]}") \
 		"${TEMP_DIR}"
@@ -56,7 +56,7 @@ function check_usage {
 		exit 1
 	fi
 
-	check_utils curl docker java rsync unzip
+	check_utils curl docker java rsync ss unzip
 }
 
 function main {

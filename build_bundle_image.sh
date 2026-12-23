@@ -149,7 +149,7 @@ function check_usage {
 		print_help
 	fi
 
-	check_utils 7z curl docker java unzip
+	check_utils 7z curl docker java ss unzip
 }
 
 function download_trial_license {
